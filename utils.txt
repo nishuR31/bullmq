@@ -1,0 +1,1 @@
+modular error and response with and without res req custom with inbuilt req,res,fallback msgs,returns

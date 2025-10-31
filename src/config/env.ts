@@ -8,24 +8,25 @@ const envPath: Function = (file: string): string =>
 let env: Record<string, string> = {};
 
 export function load(file: string): Record<string, string> {
-  let path: string = envPath(file);
-  if (fs.existsSync(path)) {
+  let pathFile: string = envPath(file);
+  if (fs.existsSync(pathFile)) {
     const lines = fs
-      .readFileSync(path, "utf-8")
+      .readFileSync(pathFile, "utf-8")
       .split(/\r?\n/) // split by lines
       .filter(Boolean) // remove empty lines
       .filter((line: string) => !line.trim().startsWith("#")) // skip comments
       .map((line: string) => line.split("="));
 
-    for (const [key, ...rest] of lines) {
-      const cleanKey = key.trim();
+    for (let [key, ...rest] of lines) {
+      if (!key) continue;
+      const cleanKey = key.trim(); //error
       const value = rest.join("=").trim();
       if (cleanKey) env[cleanKey] = value;
     }
 
     // console.log(`File on ${path} loaded successfully.`);
   } else {
-    console.warn(`No .env file found at ${envPath}`);
+    console.warn(`No .env file found at ${pathFile}`);
   }
   return env;
 }

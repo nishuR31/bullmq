@@ -6,7 +6,11 @@
   "main": "index.ts",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "tsx src/index.ts"
+    "dev": "tsx src/index.ts",
+    "prestart":"tsc",
+    "start":"node --watch dist/index.js",
+    "run":"node --watch dist/index.js"
+
   },
   "keywords": [],
   "author": "",
@@ -18,6 +22,7 @@
     "ioredis": "^5.8.2",
     "morgan": "^1.10.1",
     "redis": "^5.9.0",
+    "status-map": "^1.0.0",
     "winston": "^3.18.3"
   },
   "devDependencies": {

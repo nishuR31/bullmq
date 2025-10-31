@@ -42,9 +42,8 @@
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": false,
-    "allowImportingTsExtensions":true,
-    "emitDeclarationOnly":true,
-    "noEmit": true,
-    
+    "allowImportingTsExtensions": false,
+    "emitDeclarationOnly": false,
+    "noEmit": false
   }
 }

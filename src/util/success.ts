@@ -1,5 +1,5 @@
-import codes from "rescodes"; //needs package or file
-import {type Request,type Response } from "express";
+// import codes from "status-map"; //needs package or file
+import { type Request, type Response } from "express";
 
 interface Format {
   message: string;
@@ -30,24 +30,25 @@ export class SuccessRes implements Format {
     res: null | Response = null,
     extras: Record<string, any> = {}
   ) {
-    this.message = res?.message ?? message;
-    this.statusCode = res?.statusCode ?? statusCode;
-    this.statusMessage =
-      (this.statusCode && codes?.msg(this.statusCode)) ?? "Ok";
+    this.message = message; //error
+    this.statusCode = statusCode;
+    // this.statusMessage = codes ? codes.msg(this.statusCode) : "Ok";
     this.payload = payload;
     this.req = req;
     this.res = res;
     this.success = true;
     this.extras = extras;
-
-    return res.status(this.statusCode).json({
-      message: this.message,
-      statusCode: this.statusCode,
-      statusMessage: this.statusMessage,
-      payload: this.payload,
-      success: this.success,
-      extras: this.extras,
-    });
+  }
+  data() {
+    if (this.res)
+      return this.res?.status(this.statusCode).json({
+        message: this.message,
+        statusCode: this.statusCode,
+        statusMessage: this.statusMessage ?? "ok",
+        payload: this.payload,
+        success: this.success,
+        extras: this.extras,
+      }) as any;
   }
 }
 
@@ -65,22 +66,24 @@ export class Success implements Format {
     payload: Record<string, any> = {},
     extras: Record<string, any> = {}
   ) {
-    this.message = res?.message ?? message;
-    this.statusCode = res?.statusCode ?? statusCode;
-    this.statusMessage =
-      (this.statusCode && codes?.msg(this.statusCode)) ?? "Ok";
+    this.message = message;
+    this.statusCode = statusCode;
+    // this.statusMessage = codes?.msg(this.statusCode) ?? "Ok";
     this.payload = payload;
     this.success = true;
     this.extras = extras;
+  }
 
-    return <Format>{
+  data() {
+    let payload = {
       message: this.message,
       statusCode: this.statusCode,
-      statusMessage: this.statusMessage,
+      statusMessage: this.statusMessage ?? "ok",
       payload: this.payload,
       extras: this.extras,
-    };
+    } as any;
+
+    console.log(payload);
+    return payload;
   }
 }
-
-export default { SuccessRes, Success };

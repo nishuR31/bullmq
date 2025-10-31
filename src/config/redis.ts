@@ -1,14 +1,14 @@
-import Redis from "ioredis";
-import { load, setKey } from "./env";
+import {Redis} from "ioredis";
+import { load, setKey } from "./env.js";
 
 load(".env");
 setKey("redis");
 let redisUri = <string>process.env.redis;
 const red = new Redis(redisUri, {
   lazyConnect: true,
-  enableReadyCheck: true,
-  maxRetriesPerRequest: 5,
-  reconnectOnError: (err) => {
+  enableReadyCheck: false,
+  maxRetriesPerRequest: null,
+  reconnectOnError: (err:any) => {
     console.error("Redis reconnecting due to error:", err.message);
     return true;
   },
@@ -16,7 +16,7 @@ const red = new Redis(redisUri, {
 
 red.on("connect", () => console.log("Redis installed."));
 red.on("ready", () => console.log("Redis ready for caching."));
-red.on("error", (err) => console.error("Redis error:", err.message));
+red.on("error", (err:any) => console.error("Redis error:", err.message));
 red.on("reconnecting", (time: number) =>
   console.log(`Redis reconnecting in ${time}ms`)
 );
